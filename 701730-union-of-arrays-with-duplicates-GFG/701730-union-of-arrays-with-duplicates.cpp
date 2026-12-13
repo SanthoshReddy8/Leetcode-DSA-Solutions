@@ -5,8 +5,8 @@ class Solution {
         int m = a.size(), n = b.size();
         vector<int>ans;
         int i=0, j=0;
-        // sort(a.begin(), a.end());
-        // sort(b.begin(), b.end());
+        sort(a.begin(), a.end());
+        sort(b.begin(), b.end());
         while(i<m && j<n){
             if(a[i]<=b[j]){
                 if(ans.empty() || ans.back()!=a[i]){
