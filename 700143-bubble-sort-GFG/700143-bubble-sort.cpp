@@ -11,6 +11,7 @@ class Solution {
                     didSwap = true;
                 }
             }
+            if(!didSwap) break;
         }
     }
 };
