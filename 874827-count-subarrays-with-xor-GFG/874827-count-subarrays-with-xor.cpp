@@ -1,28 +1,24 @@
 class Solution {
 public:
-    long subarrayXor(vector<int> &arr, int k) {
+    long subarrayXor(vector<int> &nums, int k) {
+        int n = nums.size();
+                int count = 0;
+                vector<int> prefixXor(n, 0);
+                prefixXor[0] = nums[0]; 
+                for (int i = 1; i < n; i++) {
+                    prefixXor[i] = prefixXor[i - 1] ^ nums[i];
+                }
+                unordered_map<int, int> mp;
+                for (int j = 0; j < n; j++) {
+                    if (prefixXor[j] == k) count++;
 
-        unordered_map<int, long> mp;
-
-        mp[0] = 1;
-
-        int prefixXor = 0;
-        long count = 0;
-
-        for(int i = 0; i < arr.size(); i++) {
-
-            prefixXor ^= arr[i];
-
-            int remaining = prefixXor ^ k;
-
-            if(mp.find(remaining) != mp.end()) {
-                count += mp[remaining];
-            }
-
-            mp[prefixXor]++;
-        }
-
-        return count;
+                    int val = prefixXor[j] ^ k;
+                    if (mp.find(val) != mp.end()) {
+                        count += mp[val];
+                    }
+                    mp[prefixXor[j]]++;
+                }
+                return count;
     }
 };
 
