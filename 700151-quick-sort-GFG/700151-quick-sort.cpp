@@ -1,24 +1,26 @@
 class Solution {
   public:
     void quickSort(vector<int>& arr, int low, int high) {
-        if(low<high){
-            int pivIdx = partition(arr,low,high);
-            quickSort(arr,low,pivIdx-1);
-            quickSort(arr,pivIdx+1,high);
-        }        // code here
+        // code here
+        if(low <= high){
+            int pivIdx = partition(arr, low, high);
+            quickSort(arr, low, pivIdx - 1);
+            quickSort(arr, pivIdx + 1, high);
+        }
     }
 
     int partition(vector<int>& arr, int low, int high) {
         // code here
-        int idx = low-1, pivot = arr[high];
-        for(int j=low;j<high;j++){
+        int idx = low - 1, pivot = arr[high];
+        for(int j=low; j<high;j++){
             if(arr[j]<=pivot){
                 idx++;
-                swap(arr[idx],arr[j]);
+                swap(arr[j], arr[idx]);
             }
         }
-        swap(arr[idx+1],arr[high]);
-        return idx+1;
+        idx++;
+        swap(arr[high], arr[idx]);
+        return idx;
     }
 };
 
